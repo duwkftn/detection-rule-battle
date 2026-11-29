@@ -1,0 +1,4 @@
+11/20/26-11:19:47.201133  [**] [1:2001219:20] ET SCAN Potential SSH Scan [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 45.30.9.8:50002 -> 172.16.1.30:22
+11/20/26-11:20:43.553201  [**] [1:2003068:6] ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack [**] [Classification: Misc activity] [Priority: 3] {TCP} 45.30.9.8:50122 -> 172.16.1.30:22
+11/20/26-13:05:02.118400  [**] [1:2006445:14] ET WEB_SERVER Possible SQL Injection Attempt SELECT FROM [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 198.51.100.23:61001 -> 172.16.1.20:80
+11/20/26-13:05:09.702115  [**] [1:2006446:13] ET WEB_SERVER Possible SQL Injection Attempt UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 198.51.100.23:61001 -> 172.16.1.20:80

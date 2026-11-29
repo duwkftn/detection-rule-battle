@@ -1,0 +1,8 @@
+time="2026-11-20 10:01:03" type="HTTP Flood" src=45.12.8.9 dst=172.16.1.20:80 rule="HTTP GET Flood 임계치 탐지" pps=2100 code=503 action=Block
+time="2026-11-20 10:01:04" type="HTTP Flood" src=103.7.44.2 dst=172.16.1.20:80 rule="HTTP GET Flood 임계치 탐지" pps=1900 code=503 action=Block
+time="2026-11-20 10:01:04" type="HTTP Flood" src=121.9.3.77 dst=172.16.1.20:80 rule="HTTP GET Flood 임계치 탐지" pps=2300 code=200 action=Alert
+time="2026-11-20 10:01:05" type="HTTP Flood" src=175.4.2.9 dst=172.16.1.20:80 rule="HTTP GET Flood 임계치 탐지" pps=2000 code=502 action=Block
+time="2026-11-20 10:01:05" type="HTTP Flood" src=211.8.1.5 dst=172.16.1.20:80 rule="HTTP GET Flood 임계치 탐지" pps=2200 code=503 action=Block
+time="2026-11-20 11:20:10" type="Brute Force" src=45.30.9.8 dst=172.16.1.30:443 rule="로그인 반복 시도 임계치 탐지" pps=3200 code=401 action=Alert
+time="2026-11-20 11:20:11" type="Brute Force" src=45.30.9.8 dst=172.16.1.30:443 rule="로그인 반복 시도 임계치 탐지" pps=3400 code=401 action=Alert
+time="2026-11-20 11:20:12" type="Brute Force" src=45.30.9.8 dst=172.16.1.30:443 rule="로그인 반복 시도 임계치 탐지" pps=3100 code=403 action=Block

@@ -1,0 +1,82 @@
+{
+  "id": "sys-sec-ops",
+  "name": "시스템 보안 운영",
+  "module": { "title": "NCS 학습모듈 「시스템 보안 운영」", "url": "https://www.ncs.go.kr" },
+  "items": [
+    {
+      "id": "SY-01", "type": "blank",
+      "prompt": "리눅스에서 계정의 비밀번호 해시와 만료 정보가 저장되는 파일은 {{b1}}이다.",
+      "blanks": [
+        { "id": "b1", "answer": "/etc/shadow", "synonyms": ["etc/shadow", "shadow", "섀도 파일", "shadow 파일"], "points": 2 }
+      ],
+      "explain": "/etc/passwd는 누구나 읽을 수 있으므로 해시는 root만 읽을 수 있는 /etc/shadow에 따로 둔다. 권한은 보통 000 또는 400(배포판마다 다름)이다.",
+      "refs": { "modulePage": 27, "chapter": 2 }
+    },
+    {
+      "id": "SY-02", "type": "blank",
+      "prompt": "RHEL 8 이후 배포판에서 일정 횟수 이상 로그인에 실패한 계정을 잠그는 PAM 모듈은 {{b1}}이다.",
+      "blanks": [
+        { "id": "b1", "answer": "pam_faillock", "synonyms": ["pam_faillock.so", "faillock"], "points": 2 }
+      ],
+      "explain": "예전에 쓰던 pam_tally2는 최근 배포판에서 빠졌다. 잠금 횟수(deny)와 해제 시간(unlock_time)은 /etc/security/faillock.conf에서 정한다.",
+      "refs": { "modulePage": 33, "chapter": 1 }
+    },
+    {
+      "id": "SY-03", "type": "blank",
+      "prompt": "실행하는 사람과 상관없이 파일 소유자의 권한으로 실행되게 하는 특수 권한은 {{b1}}이며, 권한 숫자로는 4000이다.",
+      "blanks": [
+        { "id": "b1", "answer": "SetUID", "synonyms": ["setuid", "suid", "set-uid", "set user id", "셋유아이디"], "points": 2 }
+      ],
+      "explain": "root 소유 SetUID 파일에 취약점이 있으면 일반 사용자가 root 권한을 얻을 수 있다. 2000은 SetGID, 1000은 Sticky bit다.",
+      "refs": { "modulePage": 36, "chapter": 2 }
+    },
+    {
+      "id": "SY-04", "type": "blank",
+      "prompt": "/etc/ssh/sshd_config에서 root 계정의 원격 직접 로그인을 막는 설정은 {{b1}} no 이다.",
+      "blanks": [
+        { "id": "b1", "answer": "PermitRootLogin", "synonyms": ["permit root login"], "points": 2 }
+      ],
+      "explain": "root로 바로 들어오지 못하게 하면 누가 관리 작업을 했는지 개인 계정으로 남는다. 바꾼 뒤에는 sshd -t로 문법을 확인하고 서비스를 다시 읽힌다.",
+      "refs": { "modulePage": 39, "chapter": 1 }
+    },
+    {
+      "id": "SY-05", "type": "blank",
+      "prompt": "로그인 성공·실패 같은 인증 기록은 데비안·우분투 계열에서는 {{b1}}, RHEL 계열에서는 {{b2}} 파일에 남는다.",
+      "blanks": [
+        { "id": "b1", "answer": "/var/log/auth.log", "synonyms": ["var/log/auth.log", "auth.log", "auth log"], "points": 2 },
+        { "id": "b2", "answer": "/var/log/secure", "synonyms": ["var/log/secure", "secure", "secure 로그"], "points": 2 }
+      ],
+      "explain": "systemd를 쓰는 시스템은 journalctl로도 볼 수 있다. 무차별 대입 공격은 같은 출발지에서 짧은 시간에 실패가 몰리는 형태로 보인다.",
+      "refs": { "modulePage": 51, "chapter": 2 }
+    },
+    {
+      "id": "SY-06", "type": "essay",
+      "prompt": "24시간 운영 중인 인라인 IPS(하드웨어 바이패스 지원, 단일 장비)의 엔진 펌웨어를 업데이트해야 한다. 서비스 중단과 탐지 공백을 줄이는 적용 절차를 쓰시오.",
+      "minChars": 50, "maxChars": 1500,
+      "modelAnswer": "먼저 정책·설정을 백업한다. 트래픽이 가장 적은 시간대에 바이패스로 전환해 서비스를 유지하고, 그동안 탐지 공백이 생긴다는 것을 관제에 알린다. 업데이트 후 바로 차단하지 않고 탐지 전용(모니터링) 모드로 일정 시간 운영해 오탐과 지연을 확인한다. 세션 끊김, CPU 급증, 오탐 폭증 같은 롤백 기준을 미리 정해 두고, 기준에 걸리면 이전 버전으로 롤백한다. 이상이 없으면 차단 모드로 바꾸고 트래픽·탐지 로그를 확인한다.",
+      "rubric": [
+        { "id": "c1", "desc": "바이패스로 서비스 유지", "points": 2, "keywords": [["바이패스", "bypass", "페일오픈", "fail-open", "우회"]] },
+        { "id": "c2", "desc": "정책·설정 백업", "points": 2, "keywords": [["백업", "backup", "스냅샷", "설정 저장"]] },
+        { "id": "c3", "desc": "탐지 전용 모드로 먼저 운영", "points": 2, "keywords": [["탐지 모드", "탐지 전용", "탐지만", "모니터링 모드", "모니터 모드", "ids 모드", "단계적"]] },
+        { "id": "c4", "desc": "롤백 기준과 절차", "points": 2, "keywords": [["롤백", "rollback", "원복", "이전 버전", "되돌"], ["기준", "조건", "판단", "임계", "실패 시", "장애 시", "이상 시"]] },
+        { "id": "c5", "desc": "적용 후 트래픽·탐지 상태 확인", "points": 2, "keywords": [["확인", "점검", "모니터링", "검증", "관찰"], ["트래픽", "탐지 로그", "오탐", "차단 로그", "세션", "cpu", "지연", "응답 시간"]] }
+      ],
+      "explain": "단일 장비라 이중화로 넘길 수 없으므로 바이패스가 가용성을 지키는 수단이다. 대신 그동안 탐지가 빠지므로 시간을 짧게 잡고 관제에 알려야 한다.",
+      "refs": { "modulePage": 58, "chapter": 12 }
+    },
+    {
+      "id": "SY-07", "type": "essay",
+      "prompt": "서버 취약점 점검에서 SetUID가 설정된 파일이 기준보다 많이 발견되었다. 조치 방법을 순서대로 쓰시오.",
+      "minChars": 40, "maxChars": 1200,
+      "modelAnswer": "find / -perm -4000 -type f 로 SetUID 파일 목록을 만든다. 업무에 꼭 필요한 파일(passwd 등)과 비교해 불필요한 파일은 chmod u-s로 특수 권한을 제거한다. 남겨 두는 파일은 사유와 승인자를 예외 목록으로 문서화한다. 이후 주기적으로 목록을 다시 뽑아 비교하거나 무결성 점검 도구(AIDE 등)로 새로 생긴 SetUID 파일을 감시한다.",
+      "rubric": [
+        { "id": "c1", "desc": "SetUID 파일 목록화", "points": 3, "keywords": [["find", "목록", "조회", "검색", "찾"], ["4000", "setuid", "suid", "특수 권한", "특수권한"]] },
+        { "id": "c2", "desc": "불필요한 권한 제거", "points": 3, "keywords": [["chmod", "u-s", "제거", "해제", "삭제", "없앤"]] },
+        { "id": "c3", "desc": "남기는 파일을 예외로 문서화", "points": 2, "keywords": [["예외", "허용 목록", "화이트리스트", "문서", "승인", "사유", "기록"]] },
+        { "id": "c4", "desc": "주기 점검·변경 감시", "points": 2, "keywords": [["주기", "정기", "무결성", "변경 감시", "aide", "재점검", "모니터링"]] }
+      ],
+      "explain": "무작정 다 지우면 passwd처럼 꼭 필요한 명령이 동작하지 않는다. '목록 → 판단 → 제거 또는 예외 → 재점검'의 흐름이 중요하다.",
+      "refs": { "modulePage": 37, "chapter": 2 }
+    }
+  ]
+}
